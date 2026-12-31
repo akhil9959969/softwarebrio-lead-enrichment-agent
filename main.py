@@ -21,8 +21,8 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the command-line argument parser."""
     parser = argparse.ArgumentParser(
         prog="lead-enrichment-agent",
-        description="Crawl company websites and extract structured "
-                    "lead intelligence as JSON and CSV.",
+        description="Crawl company websites and save company details "
+                    "as JSON and CSV.",
     )
     parser.add_argument(
         "domains", nargs="*",

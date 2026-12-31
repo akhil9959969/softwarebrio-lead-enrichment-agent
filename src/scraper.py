@@ -1,14 +1,4 @@
-"""Async crawler: Playwright Chromium first, plain HTTP as fallback.
-
-The homepage is fetched with a headless browser so JavaScript-rendered
-content is visible. Relevant same-domain subpages such as about, team,
-leadership, company, contact, and pricing are discovered from homepage
-links, up to MAX_SUBPAGES. Every failure, 404, bot blocker, CAPTCHA hint,
-SSL error, DNS error, or timeout, is recorded as a warning and never
-crashes the pipeline. If the browser cannot fetch a page at all, for
-example behind a proxy it cannot tunnel through, an HTTP fetch is tried
-before giving up on that page.
-"""
+"""Async crawler: Playwright Chromium first, plain HTTP as fallback."""
 
 import asyncio
 import logging
@@ -143,8 +133,8 @@ class Scraper:
                 await self._browser.close()
             if self._playwright is not None:
                 await self._playwright.stop()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Browser close failed: %s", exc)
         self._browser = None
         self._playwright = None
 
@@ -189,8 +179,8 @@ class Scraper:
                 await page.wait_for_load_state(
                     "networkidle", timeout=NETWORKIDLE_TIMEOUT_MS
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Network idle wait timed out for %s: %s", url, exc)
             status = response.status if response else None
             if status is not None and status >= 400:
                 return None, "HTTP " + str(status)
@@ -206,8 +196,8 @@ class Scraper:
             if context is not None:
                 try:
                     await context.close()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Context close failed for %s: %s", url, exc)
 
     async def _fetch_http(self, url: str) -> tuple[str | None, str | None, str]:
         try:

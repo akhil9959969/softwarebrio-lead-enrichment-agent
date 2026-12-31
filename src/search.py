@@ -1,9 +1,4 @@
-"""Optional Tavily enrichment for missing leadership LinkedIn URLs.
-
-Runs only when TAVILY_API_KEY is set and a leadership member has no
-LinkedIn URL yet. Without the key this module skips cleanly and the
-pipeline continues with whatever the site itself provided.
-"""
+"""Optional Tavily enrichment for missing leadership LinkedIn URLs."""
 
 import logging
 import os

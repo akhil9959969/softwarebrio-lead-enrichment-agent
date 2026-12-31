@@ -1,12 +1,4 @@
-"""LLM extraction with strict structured output via the OpenAI SDK.
-
-Works with any OpenAI-compatible provider through LLM_BASE_URL: Groq,
-OpenAI, Together, or a local Ollama server. The primary path uses
-beta.chat.completions.parse with response_format=LeadIntelligence.
-Providers that do not support structured parsing fall back to JSON mode
-plus Pydantic validation. Transient failures retry three times with
-exponential backoff. Token usage and estimated cost are always logged.
-"""
+"""LLM extraction with strict structured output via the OpenAI SDK."""
 
 import asyncio
 import logging
@@ -22,7 +14,9 @@ DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 MAX_RETRIES = 3
 
-SYSTEM_PROMPT = """You are a precise B2B lead-enrichment analyst.
+SYSTEM_PROMPT = """You read cleaned text from a company website and pull out simple facts.
+Write in plain, simple English. Do not use m-dashes. Do not use words like
+production-grade, enterprise-grade, seamless, cutting-edge, or robust.
 You receive cleaned markdown crawled from a company's own website.
 Extract ONLY facts present in that text. Never invent or guess emails,
 people, roles, or LinkedIn URLs. If something is not in the text, use an

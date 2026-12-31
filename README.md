@@ -97,3 +97,10 @@ One site failing does not stop the full run. Wrong domains, timeouts, 404 pages 
 LLM calls are tried again up to three times if there is a rate limit or a network problem. Email ids and LinkedIn links from the LLM are checked against the page text. If they were not on the site, they are removed.
 
 Token count and a small cost value are saved for every domain, so it is easy to see how much each run used.
+
+## Things I noticed while running it
+
+- Supabase pages are very big. The clean text hit my 24000 character limit, so some later page text was cut. I kept the limit because sending more text costs more tokens and did not change the result much.
+- Leadership names only come when the site puts them on an about or team page. Postman gave three founder names. Supabase and Vapi gave only one name each from the pages I opened. I did not guess names from outside the site.
+- On my machine the browser could not go through the network proxy, so the program fell back to normal HTTP requests and still finished. On a normal network Playwright opens the pages directly.
+- Groq gave a rate limit error once during my run. The retry after a short wait worked, so I kept three retries with a growing wait time.

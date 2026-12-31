@@ -1,9 +1,4 @@
-"""Strict Pydantic v2 schemas for structured lead-intelligence output.
-
-The LLM must return data validating against LeadIntelligence. DomainResult
-wraps one domain's outcome, success, partial, or failed, so a single bad
-domain never crashes the whole run.
-"""
+"""Strict Pydantic v2 schemas for structured lead-intelligence output."""
 
 from typing import Literal, Optional
 

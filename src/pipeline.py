@@ -1,10 +1,4 @@
-"""Pipeline orchestration: scrape, clean, extract, enrich, report.
-
-Each domain is isolated: an exception becomes a failed DomainResult and
-the remaining domains continue. Without an LLM key the pipeline still
-crawls live, cleans markdown, captures regex emails and LinkedIn links,
-and returns a partial result with a clear note instead of crashing.
-"""
+"""Pipeline orchestration: scrape, clean, extract, enrich, report."""
 
 import asyncio
 import csv
@@ -235,12 +229,23 @@ async def process_domain(raw_domain: str, scraper: Scraper) -> DomainResult:
             extractor = LLMExtractor()
             data, prompt_tokens, completion_tokens, cost = await extractor.extract(
                 domain, combined)
-            merged = sorted(set(data.contact_points) | set(regex_emails))
+            seen_emails = set(regex_emails)
+            kept_emails = [e for e in data.contact_points if e in seen_emails]
+            merged = sorted(set(kept_emails) | seen_emails)
             seen_linkedin = {url.rstrip("/") for url in linkedin_links}
+            lowered_text = combined.lower()
+            leaders = []
             for member in data.key_leadership:
+                if member.name.lower() not in lowered_text:
+                    logger.warning(
+                        "Dropping leader not found on site for %s: %s",
+                        domain, member.name)
+                    continue
                 if member.linkedin_url and member.linkedin_url not in seen_linkedin:
                     member.linkedin_url = None
-            data = data.model_copy(update={"contact_points": merged})
+                leaders.append(member)
+            data = data.model_copy(
+                update={"contact_points": merged, "key_leadership": leaders})
         except MissingAPIKeyError as exc:
             status = "partial"
             error_note = str(exc)
@@ -329,7 +334,7 @@ def write_outputs(results: list[DomainResult], json_path: str = "output.json",
 
 
 def print_summary(results: list[DomainResult]) -> None:
-    """Print a compact summary table to stdout."""
+    """Print a small summary table."""
     header = ("domain", "status", "pages", "chars", "tokens", "cost_usd",
               "confidence", "seconds")
     rows = []

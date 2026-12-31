@@ -1,9 +1,4 @@
-"""HTML cleaning: raw pages become compact markdown for the LLM.
-
-Scripts, styles, SVGs, forms, and hidden nodes are decomposed, the main
-content region is preferred, and markdownify converts what remains.
-Raw HTML is never sent to the LLM.
-"""
+"""HTML cleaning: raw pages become compact markdown for the LLM."""
 
 import re
 
@@ -26,7 +21,7 @@ BLOCKED_LOCAL_PARTS = ("noreply", "no-reply", "donotreply")
 
 
 def html_to_clean_markdown(html: str, max_chars: int = 8000) -> str:
-    """Convert one HTML page to clean, token-optimised markdown text."""
+    """Convert one HTML page to clean markdown text."""
     if not html:
         return ""
     soup = BeautifulSoup(html, "html.parser")
@@ -106,7 +101,7 @@ def generic_emails(emails: list[str]) -> list[str]:
         "press", "media", "team", "office", "admin", "careers", "jobs",
         "partners", "partnerships", "business", "marketing", "privacy",
         "security", "legal", "feedback", "community", "events", "general",
-        "enquiries", "inquiries", "connect", "demo", "success",
+        "enquiries", "inquiries", "connect", "demo", "success", "abuse",
     }
     kept: list[str] = []
     for email in emails:
