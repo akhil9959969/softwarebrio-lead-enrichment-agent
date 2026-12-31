@@ -31,7 +31,7 @@ Files in the src folder:
 - cleaner.py removes unwanted HTML parts and finds email ids and LinkedIn links with regex.
 - extractor.py sends clean text to the LLM and checks the reply.
 - search.py can search for a missing LinkedIn link if a Tavily key is given. This is optional.
-- pipeline.py runs one domain at a time and writes the output files.
+- pipeline.py runs the domains together and writes the output files.
 - main.py is the file you run from the terminal.
 
 ## Setup
