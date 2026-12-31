@@ -1,0 +1,29 @@
+To: support@softwarebrio.com
+Subject: [AI Intern Submission] - Javvaji Akhil Kumar
+
+Hello SoftwareBrio team,
+
+I am Javvaji Akhil Kumar, a final-year B.Tech CSE (AI and ML) student at
+Malla Reddy University, Hyderabad. I am submitting my take-home assignment
+for the AI Engineer Intern role.
+
+I built an Autonomous Lead Enrichment Agent in Python. It takes a list of
+company domains, crawls each website with Playwright (homepage plus about,
+team, company, contact, and pricing pages), cleans the HTML into compact
+markdown, and uses an LLM with strict Pydantic structured output to extract
+the company overview, target audience, public contact emails, key
+leadership, and a confidence score. One site failing never crashes the run,
+and token usage and estimated cost are logged per domain. I tested it on
+postman.com, supabase.com, and vapi.ai, and the sample output.json and
+output.csv are in the repository.
+
+GitHub repository: https://github.com/akhil9959969/softwarebrio-lead-enrichment-agent
+Loom walkthrough: [LOOM_LINK_HERE]
+LinkedIn: https://www.linkedin.com/in/javvaji-akhil-kumar060605
+Email: javvajiakhil73@gmail.com
+
+Yes — I am 100% comfortable spending roughly 50% of my time on technical project coordination—specifically testing code/deliverables submitted by other stakeholders, tracking deadlines/boards, and writing documentation alongside my AI engineering work.
+
+Thank you for your time. I am happy to explain any part of the project.
+
+Javvaji Akhil Kumar

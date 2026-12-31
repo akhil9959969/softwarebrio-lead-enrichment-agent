@@ -1,0 +1,73 @@
+[
+  {
+    "domain": "postman.com",
+    "status": "partial",
+    "pages_crawled": 5,
+    "cleaned_char_count": 16807,
+    "data": {
+      "company_overview": "Move from development to production faster, with higher accuracy and fewer tokens. Context, simulation, and verification for every agent.",
+      "target_audience_icp": "Based on the site wording, it appears to target developers and engineering teams, enterprise organisations, business teams.",
+      "contact_points": [
+        "help@postman.com",
+        "info-jp@postman.com",
+        "info@postman.com"
+      ],
+      "key_leadership": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "CEO",
+          "linkedin_url": null
+        }
+      ],
+      "confidence_score": 0.85
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_seconds": 8.866,
+    "error": "LLM_API_KEY is not set. Add a real Groq or OpenAI key to .env for full LLM extraction; running in partial mode."
+  },
+  {
+    "domain": "supabase.com",
+    "status": "partial",
+    "pages_crawled": 5,
+    "cleaned_char_count": 24000,
+    "data": {
+      "company_overview": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. The all-in-one subscription starter kit for high-performance SaaS applications, powered by Stripe, Supabase, and Vercel.",
+      "target_audience_icp": "Based on the site wording, it appears to target developers and engineering teams, enterprise organisations, startups.",
+      "contact_points": [
+        "help-events@supabase.com",
+        "legal@supabase.com",
+        "privacy@supabase.com",
+        "security@supabase.com"
+      ],
+      "key_leadership": [],
+      "confidence_score": 0.8
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_seconds": 5.793,
+    "error": "LLM_API_KEY is not set. Add a real Groq or OpenAI key to .env for full LLM extraction; running in partial mode."
+  },
+  {
+    "domain": "vapi.ai",
+    "status": "partial",
+    "pages_crawled": 5,
+    "cleaned_char_count": 11213,
+    "data": {
+      "company_overview": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
+      "target_audience_icp": "Based on the site wording, it appears to target developers and engineering teams, enterprise organisations, small and medium businesses.",
+      "contact_points": [
+        "support@vapi.ai"
+      ],
+      "key_leadership": [],
+      "confidence_score": 0.8
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_seconds": 5.972,
+    "error": "LLM_API_KEY is not set. Add a real Groq or OpenAI key to .env for full LLM extraction; running in partial mode."
+  }
+]
