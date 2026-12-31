@@ -281,13 +281,16 @@ async def process_domain(raw_domain: str, scraper: Scraper) -> DomainResult:
 
 
 async def run_pipeline(domains: list[str]) -> list[DomainResult]:
-    """Process every domain sequentially with per-domain isolation."""
-    results: list[DomainResult] = []
-    async with Scraper() as scraper:
-        for domain in domains:
+    """Process domains together, each one on its own."""
+    limit = asyncio.Semaphore(3)
+
+    async def run_one(domain: str) -> DomainResult:
+        async with limit:
             logger.info("Processing %s", domain)
-            results.append(await process_domain(domain, scraper))
-    return results
+            async with Scraper() as scraper:
+                return await process_domain(domain, scraper)
+
+    return list(await asyncio.gather(*(run_one(d) for d in domains)))
 
 
 def write_outputs(results: list[DomainResult], json_path: str = "output.json",
