@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<rect width="1600" height="620" fill="#0d1117"/>
+<text x="60" y="90" font-family="Arial" font-size="44" font-weight="bold" fill="#f0f6fc">Sample run result</text>
+<text x="60" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Domain</text>
+<text x="430" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Status</text>
+<text x="650" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Pages</text>
+<text x="800" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Contacts</text>
+<text x="1080" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Confidence</text>
+<text x="1320" y="175" font-family="Arial" font-size="30" font-weight="bold" fill="#58a6ff">Tokens</text>
+<text x="60" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">postman.com</text>
+<text x="430" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">success</text>
+<text x="650" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">5</text>
+<text x="800" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">3</text>
+<text x="1080" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">0.93</text>
+<text x="1320" y="255" font-family="Arial" font-size="32" fill="#c9d1d9">4940</text>
+<text x="60" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">supabase.com</text>
+<text x="430" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">success</text>
+<text x="650" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">5</text>
+<text x="800" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">5</text>
+<text x="1080" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">0.85</text>
+<text x="1320" y="350" font-family="Arial" font-size="32" fill="#c9d1d9">6673</text>
+<text x="60" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">vapi.ai</text>
+<text x="430" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">success</text>
+<text x="650" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">5</text>
+<text x="800" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">1</text>
+<text x="1080" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">0.9</text>
+<text x="1320" y="445" font-family="Arial" font-size="32" fill="#c9d1d9">3280</text>
+<text x="60" y="565" font-family="Arial" font-size="28" fill="#8b949e">Real run on 31 Dec 2026. Full data in output.json and output.csv.</text></svg>

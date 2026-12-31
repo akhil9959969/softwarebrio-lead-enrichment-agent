@@ -16,7 +16,13 @@ Nothing is invented. Emails, people, and LinkedIn URLs that are not on the
 crawled pages stay empty, and LLM output is cross-checked against what was
 actually seen on the site.
 
+## Sample result
+
+![Sample run result](docs/sample-result.svg)
+
 ## Architecture
+
+![How it works](docs/architecture.svg)
 
 ```mermaid
 flowchart LR
